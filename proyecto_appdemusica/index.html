@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Pink Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <input type="radio" name="menu-tabs" id="tab-canciones" checked hidden>
+    <input type="radio" name="menu-tabs" id="tab-fav" hidden>
+    <input type="radio" name="menu-tabs" id="tab-buscar" hidden>
+
+    <input type="checkbox" id="ctrl-minimize" hidden>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <h2>¿Qué quieres escuchar hoy?</h2>
+        </header>
+
+        <aside class="sidebar-left">
+            <div class="brand">🌸 PinkVibe</div>
+            <nav class="nav-menu">
+                <label for="tab-canciones" class="nav-btn btn-canciones">🎶 Canciones</label>
+                <label for="tab-fav" class="nav-btn btn-fav">💖 Canciones Fav</label>
+                <label for="tab-buscar" class="nav-btn btn-buscar">🔍 Buscar</label>
+            </nav>
+        </aside>
+
+        <main class="main-workspace">
+            
+            <div class="player-box">
+                
+                <div class="player-content">
+                    <div class="cover-art">
+                        <img id="current-cover" src="" alt="Cover Art">
+                    </div>
+                           
+                    <div class="track-meta">
+                        <h3 id="current-title" class="meta-title">Selecciona un tema</h3>
+                        <p id="current-artist" class="meta-artist">Artista</p>
+                    </div>
+
+                    <div class="playback-controls">
+                        <button class="player-btn">⏮</button>
+                        <button class="player-btn play-main">⏸</button>
+                        <button class="player-btn">⏭</button>
+                        <button id="player-fav-btn" class="player-btn heart-btn">🤍</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="artists-section">
+                <h3 class="section-title-neon">Artistas Sugeridos (Haz clic para ver Bio)</h3>
+                <div class="artists-grid">
+                    <div class="artist-card" data-artist="Luar La L"><img src="img/luar.jpg"><p>Luar La L</p></div>
+                    <div class="artist-card" data-artist="Roa"><img src="img/roa.jpg"><p>Roa</p></div>
+                    <div class="artist-card" data-artist="Omar Courtz"><img src="img/omar.jpg"><p>Omar Courtz</p></div>
+                    <div class="artist-card" data-artist="Yan Block"><img src="img/yan_block.jpg"><p>Yan Block</p></div>
+                    <div class="artist-card" data-artist="Bad Bunny"><img src="img/bad_bunny.jpg"><p>Bad Bunny</p></div>
+                    <div class="artist-card" data-artist="Rawayana"><img src="img/rawayana.jpg"><p>Rawayana</p></div>
+                    <div class="artist-card" data-artist="Feid"><img src="img/feid.jpg"><p>Feid</p></div>
+                    <div class="artist-card" data-artist="Rauw Alejandro"><img src="img/rauw.jpg"><p>Rauw Alejandro</p></div>
+                    <div class="artist-card" data-artist="Eladio Carrión"><img src="img/eladio.jpg"><p>Eladio Carrión</p></div>
+                    <div class="artist-card" data-artist="Micro TDH"><img src="img/micro.jpg"><p>Micro TDH</p></div>
+                    <div class="artist-card" data-artist="Corina Smith"><img src="img/corina.jpg"><p>Corina Smith</p></div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="sidebar-right">
+            
+            <div class="panel-content list-normal">
+                <h3>Lista de Reproducción (30)</h3>
+                <div class="scrollable-container" id="main-playlist-container">
+                    </div>
+            </div>
+
+            <div class="panel-content list-favorites">
+                <h3>Mis Favoritas 💖</h3>
+                <div class="scrollable-container" id="favorites-playlist-container">
+                    </div>
+            </div>
+
+            <div class="panel-content search-engine">
+                <h3>Buscador Inteligente</h3>
+                <div class="search-field">
+                    <input type="text" id="search-input" placeholder="Escribe un artista o track...">
+                    <button id="search-btn" class="search-trigger">🔍</button>
+                </div>
+                <div class="scrollable-container" id="search-results-container" style="margin-top: 1.5rem;">
+                    </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="artist-bio-modal" class="bio-modal">
+        <div class="bio-modal-content">
+            <span id="close-bio-btn" class="close-modal">&times;</span>
+            <h2 id="bio-artist-name" class="modal-title">Nombre Artista</h2>
+            <div class="scrollable-bio-body">
+                <h3>Biografía:</h3>
+                <p id="bio-text">Cargando...</p>
+                <h3 style="margin-top:1.5rem;">Carrera Musical:</h3>
+                <p id="career-text">Cargando...</p>
+            </div>
+        </div>
+    </div>
+    <div id="artist-bio-modal" class="bio-modal">
+            </div>
+
+        <script src="script.js"></script>
+
+    <script>
+        // Seleccionamos el botón de reproducción
+        const botonPlay = document.querySelector('.play-main');
+
+        // Escuchamos el clic en el botón
+        botonPlay.addEventListener('click', () => {
+            // Si tiene la pausa, cambia a play, si no, vuelve a pausa
+            if (botonPlay.innerText === '⏸') {
+                botonPlay.innerText = '▶';
+            } else {
+                botonPlay.innerText = '⏸';
+            }
+        });
+    </script>
+
+    <script>
+        // Esperamos a que todo el HTML esté completamente cargado en el navegador
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Seleccionamos el botón Play/Pausa
+            const botonPlay = document.querySelector('.play-main');
+            
+            if (botonPlay) {
+                botonPlay.addEventListener('click', () => {
+                    botonPlay.innerText = (botonPlay.innerText === '⏸') ? '▶' : '⏸';
+                });
+            }
+
+            // 2. Lista de canciones de prueba
+            const canciones = [
+                { titulo: "Caile", artista: "Luar La L", cover: "https://www.deezer.com/es/artist/56133072" },
+                { titulo: "No te quieren conmigo", artista: "Luar la l", cover: "https://www.deezer.com/es/artist/56133072" },
+                { titulo: "Un coco", artista: "Bad bunny", cover: "https://rollingstone.com.br/musica/bad-bunny-leva-salsa-e-plena-para-o-topo-das-paradas-por-que-isso-importa/" },
+                { titulo: "KLOUFRENS", artista: "Bad bunny", cover: "https://rollingstone.com.br/musica/bad-bunny-leva-salsa-e-plena-para-o-topo-das-paradas-por-que-isso-importa/" },
+                { titulo: "Aqui seremos dos", artista: "Corina Smith", cover: "https://www.youtube.com/channel/UCaHJZvLWC1PA6o5PxrFBqtQ" },
+                { titulo: "Demoniaca angelical", artista: "Luar La L", cover: "https://www.deezer.com/es/artist/56133072" },
+                { titulo: "VIP", artista: "Corina Smith", cover: "https://www.youtube.com/channel/UCaHJZvLWC1PA6o5PxrFBqtQ" },
+                { titulo: "Aqui seremos dos", artista: "Corina Smith", cover: "https://www.youtube.com/channel/UCaHJZvLWC1PA6o5PxrFBqtQ" },
+                { titulo: "111", artista: "Yan block", cover: "https://www.marca.com/tiramillas/musica/2025/02/28/67c1e865268e3e36188b45ef.html" }
+            ];
+            let indiceActual = 0;
+
+            // 3. Seleccionamos los elementos de la interfaz de forma segura
+            const tituloHTML = document.getElementById('current-title');
+            const artistaHTML = document.getElementById('current-artist');
+            const coverHTML = document.getElementById('current-cover');
+            
+            // Buscamos los botones de control
+            const botones = document.querySelectorAll('.playback-controls .player-btn');
+            // El tercer botón (índice 2) en tu HTML es el de siguiente ⏭
+            const botonSiguiente = botones[2]; 
+
+            // 4. Función para cambiar los textos e imágenes en pantalla
+            function cargarCancion(indice) {
+                if (tituloHTML) tituloHTML.innerText = canciones[indice].titulo;
+                if (artistaHTML) artistaHTML.innerText = canciones[indice].artista;
+                if (coverHTML) coverHTML.src = canciones[indice].cover;
+            }
+
+            // 5. Activar el botón Siguiente solo si existe en el HTML
+            if (botonSiguiente) {
+                botonSiguiente.addEventListener('click', () => {
+                    indiceActual = (indiceActual + 1) % canciones.length;
+                    cargarCancion(indiceActual);
+                    if (botonPlay) botonPlay.innerText = '⏸'; // Forzar estado de reproducción
+                });
+            }
+
+            // Cargar la primera canción al iniciar
+            cargarCancion(indiceActual);
+        });
+    </script>
+
+</body>
+</html>
+
+    <script src="script.js"></script>
+</body>
+</html>
